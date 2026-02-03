@@ -1,0 +1,12 @@
+[Unit]
+Description=Tasmota Plugs Web Interface
+After=network.target
+
+[Service]
+ExecStart=go run main.go plugs.json
+WorkingDirectory=/home/pi/plugs
+Restart=always
+#User=root  # Replace with the user you want to run the service as
+
+[Install]
+WantedBy=multi-user.target
